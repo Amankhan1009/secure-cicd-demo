@@ -1,0 +1,16 @@
+name: Insecure Pipeline
+
+on: [push]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Bad Login
+        run: docker login -u admin -p password123   # ❌ BAD
+
+      - name: Run App
+        run: python app.py
