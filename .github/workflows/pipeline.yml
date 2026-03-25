@@ -1,4 +1,4 @@
-name: Insecure Pipeline
+name: Secure Pipeline
 
 on: [push]
 
@@ -6,11 +6,14 @@ jobs:
   build:
     runs-on: ubuntu-latest
 
+    env:
+      APP_ENV: production
+
     steps:
       - uses: actions/checkout@v3
 
-      - name: Bad Login
-        run: docker login -u admin -p password123   # ❌ BAD
+      - name: Secure Login
+        run: echo "${{ secrets.DOCKER_PASSWORD }}" | docker login -u "${{ secrets.DOCKER_USERNAME }}" --password-stdin
 
       - name: Run App
         run: python app.py
